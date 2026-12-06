@@ -1,0 +1,50 @@
+name: build
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    outputs:
+      projects: ${{ steps.scan.outputs.projects }}
+      count: ${{ steps.scan.outputs.count }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: scan
+        run: |
+          set -euo pipefail
+          mapfile -t dirs < <(find . -name pom.xml -not -path '*/target/*' | sed 's|/pom.xml$||; s|^\./||' | sort)
+          if [ "${#dirs[@]}" -eq 0 ]; then
+            echo 'projects=[]' >> "$GITHUB_OUTPUT"
+            echo 'count=0' >> "$GITHUB_OUTPUT"
+          else
+            json=$(printf '%s\n' "${dirs[@]}" | jq -R . | jq -s -c .)
+            echo "projects=${json}" >> "$GITHUB_OUTPUT"
+            echo "count=${#dirs[@]}" >> "$GITHUB_OUTPUT"
+          fi
+          echo "Maven projects: ${dirs[*]:-none}"
+
+  test:
+    needs: discover
+    if: needs.discover.outputs.count != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        project: ${{ fromJson(needs.discover.outputs.projects) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Verify ${{ matrix.project }}
+        working-directory: ${{ matrix.project }}
+        run: mvn -B -ntp verify

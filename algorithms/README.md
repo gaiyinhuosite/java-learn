@@ -1,0 +1,7 @@
+# 算法
+
+排序、查找、图、动态规划这类题目的实现。每题一个目录，测试固定正常输入和边界。
+
+Algorithms. One problem per folder, with tests for the main path and the edges.
+
+当前项目：[consistent-hashing](consistent-hashing/)（一致性哈希）。

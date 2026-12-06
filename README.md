@@ -1,1 +1,46 @@
 # java-learn
+
+按类别整理的 Java 项目。每个项目单独构建、单独测试，用来练习，也用来在面试里把实现讲清楚。
+
+Categorized Java projects. Each one builds and tests on its own.
+
+## 项目索引
+
+| 类别 | 项目 | 说明 | 技术点 | 代码 |
+| --- | --- | --- | --- | --- | --- |
+| 并发 | [ttl-lru-cache](concurrency/ttl-lru-cache/) | 固定容量、可过期的线程安全 LRU 缓存 | 双向链表、过期堆、锁外回调、并发测试 | `concurrency/ttl-lru-cache` |
+| 数据结构 | [skip-list](data-structures/skip-list/) | 跳表实现的有序映射 | 随机层高、邻键查询、和 TreeMap 对拍 | `data-structures/skip-list` |
+| 算法 | [consistent-hashing](algorithms/consistent-hashing/) | 带虚拟节点的一致性哈希环 | 环上顺时针查找、扩容少搬家、副本顺序 | `algorithms/consistent-hashing` |
+| Spring Boot | [course-selection](spring-boot/course-selection/) | 选课接口：容量、学分、时间冲突 | H2、JPA、校验、行锁、并发占座 | `spring-boot/course-selection` |
+
+## 目录
+
+| 路径 | 放什么 |
+| --- | --- |
+| [algorithms](algorithms/) | 算法。排序、查找、图、动态规划，一题一个目录，用测试固定结果 |
+| [data-structures](data-structures/) | 自己实现的数据结构，设计上要有可讲的地方 |
+| [concurrency](concurrency/) | 并发。线程安全容器、同步、线程池，测试里包含多线程 |
+| [spring-boot](spring-boot/) | Spring Boot 小应用，README 写明端口和启动方式 |
+| [database-jdbc](database-jdbc/) | JDBC、事务、SQL。账号和 URL 从环境变量读 |
+| [design-patterns](design-patterns/) | 设计模式。用能跑的代码说明它解决什么问题 |
+| [network](network/) | Socket、HTTP、简单协议。默认测试在本地完成，访问外网的用例单独放 |
+| [tools-cli](tools-cli/) | 命令行工具。README 给出示例命令和预期输出 |
+
+## 构建
+
+JDK 17 或以上，Maven。CI 使用 Temurin 21。
+
+```bash
+cd concurrency/ttl-lru-cache && mvn test
+cd data-structures/skip-list && mvn test
+cd algorithms/consistent-hashing && mvn test
+cd spring-boot/course-selection && mvn test
+```
+
+GitHub Actions 会找出仓库里所有 `pom.xml`（跳过 `target/`），对每个目录执行 `mvn -B verify`。新项目只要自带 `pom.xml`，就会进 CI，不用改工作流。
+
+## 加一个项目
+
+1. 放到上表对应的目录里，一个项目一个文件夹
+2. 带上构建文件、JUnit 5 测试和 `README.md`（做什么、怎么跑、技术点）
+3. 在上面的索引表加一行
