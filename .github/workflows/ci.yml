@@ -47,4 +47,4 @@ jobs:
           cache: maven
       - name: Verify ${{ matrix.project }}
         working-directory: ${{ matrix.project }}
-        run: mvn -B -ntp verify
+        run: bash "$GITHUB_WORKSPACE/.github/scripts/mvn-verify-retry.sh"
