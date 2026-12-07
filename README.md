@@ -39,7 +39,7 @@ cd spring-boot/course-selection && mvn test
 cd database-jdbc/jdbc-ledger && mvn test
 ```
 
-GitHub Actions 会找出仓库里所有 `pom.xml`（跳过 `target/`），对每个目录执行 `mvn -B verify`。新项目只要自带 `pom.xml`，就会进 CI，不用改工作流。
+GitHub Actions 会找出仓库里所有 `pom.xml`（跳过 `target/`），对每个目录执行 `mvn -B -ntp verify`。解析插件或依赖时如果中央仓库返回 429 这类暂时错误，会按退避多试几次；测试已经开始之后的失败不会重试。新项目只要自带 `pom.xml`，就会进 CI，不用改工作流。
 
 ## 加一个项目
 
