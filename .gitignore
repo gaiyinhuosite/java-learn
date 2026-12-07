@@ -34,3 +34,7 @@ nbproject/
 # OS
 .DS_Store
 Thumbs.db
+
+# H2 file mode
+*.mv.db
+*.trace.db

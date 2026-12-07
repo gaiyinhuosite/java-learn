@@ -12,6 +12,7 @@ Categorized Java projects. Each one builds and tests on its own.
 | 数据结构 | [skip-list](data-structures/skip-list/) | 跳表实现的有序映射 | 随机层高、邻键查询、和 TreeMap 对拍 | `data-structures/skip-list` |
 | 算法 | [consistent-hashing](algorithms/consistent-hashing/) | 带虚拟节点的一致性哈希环 | 环上顺时针查找、扩容少搬家、副本顺序 | `algorithms/consistent-hashing` |
 | Spring Boot | [course-selection](spring-boot/course-selection/) | 选课接口：容量、学分、时间冲突 | H2、JPA、校验、行锁、并发占座 | `spring-boot/course-selection` |
+| 数据库/JDBC | [jdbc-ledger](database-jdbc/jdbc-ledger/) | 复式记账的转账，余额用分 | 单事务、按 id 加锁、幂等键、有界连接池 | `database-jdbc/jdbc-ledger` |
 
 ## 目录
 
@@ -35,6 +36,7 @@ cd concurrency/ttl-lru-cache && mvn test
 cd data-structures/skip-list && mvn test
 cd algorithms/consistent-hashing && mvn test
 cd spring-boot/course-selection && mvn test
+cd database-jdbc/jdbc-ledger && mvn test
 ```
 
 GitHub Actions 会找出仓库里所有 `pom.xml`（跳过 `target/`），对每个目录执行 `mvn -B verify`。新项目只要自带 `pom.xml`，就会进 CI，不用改工作流。
