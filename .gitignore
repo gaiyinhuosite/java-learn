@@ -38,3 +38,6 @@ Thumbs.db
 # H2 file mode
 *.mv.db
 *.trace.db
+
+# Sample input shipped with the log analyzer. The *.log rule above would hide it.
+!tools-cli/log-analyzer-cli/samples/*.log
