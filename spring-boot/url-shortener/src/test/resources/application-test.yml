@@ -1,0 +1,15 @@
+spring:
+  main:
+    banner-mode: off
+  datasource:
+    url: jdbc:h2:mem:url_shortener-${random.uuid};DB_CLOSE_DELAY=-1;LOCK_TIMEOUT=10000
+    hikari:
+      maximum-pool-size: 20
+
+shortener:
+  clock: mutable
+  public-base-url: http://localhost:8080
+  ip-hash-salt: test-salt
+  rate-limit:
+    max-requests: 10000
+    window: 60s
