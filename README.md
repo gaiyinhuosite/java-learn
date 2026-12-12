@@ -10,6 +10,7 @@ Categorized Java projects. Each one builds and tests on its own.
 | --- | --- | --- | --- | --- | --- |
 | 并发 | [ttl-lru-cache](concurrency/ttl-lru-cache/) | 固定容量、可过期的线程安全 LRU 缓存 | 双向链表、过期堆、锁外回调、并发测试 | `concurrency/ttl-lru-cache` |
 | 数据结构 | [skip-list](data-structures/skip-list/) | 跳表实现的有序映射 | 随机层高、邻键查询、和 TreeMap 对拍 | `data-structures/skip-list` |
+| 数据结构 | [lsm-tree-kv](data-structures/lsm-tree-kv/) | 可落盘的 LSM-Tree 键值引擎 | WAL、MemTable、SSTable、Bloom Filter、合并压缩 | `data-structures/lsm-tree-kv` |
 | 算法 | [consistent-hashing](algorithms/consistent-hashing/) | 带虚拟节点的一致性哈希环 | 环上顺时针查找、扩容少搬家、副本顺序 | `algorithms/consistent-hashing` |
 | Spring Boot | [course-selection](spring-boot/course-selection/) | 选课接口：容量、学分、时间冲突 | H2、JPA、校验、行锁、并发占座 | `spring-boot/course-selection` |
 | 数据库/JDBC | [jdbc-ledger](database-jdbc/jdbc-ledger/) | 复式记账的转账，余额用分 | 单事务、按 id 加锁、幂等键、有界连接池 | `database-jdbc/jdbc-ledger` |
@@ -35,6 +36,7 @@ JDK 17 或以上，Maven。CI 使用 Temurin 21。
 ```bash
 cd concurrency/ttl-lru-cache && mvn test
 cd data-structures/skip-list && mvn test
+cd data-structures/lsm-tree-kv && mvn test
 cd algorithms/consistent-hashing && mvn test
 cd spring-boot/course-selection && mvn test
 cd database-jdbc/jdbc-ledger && mvn test
