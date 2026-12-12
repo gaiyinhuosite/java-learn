@@ -1,0 +1,6 @@
+{
+  "greeting": "你好",
+  "emoji": "😀",
+  "quote": "say \"hi\"",
+  "escaped": "\u0041\uD83D\uDE00"
+}
