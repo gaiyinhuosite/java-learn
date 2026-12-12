@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: mini-task-queue
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+  mvc:
+    problemdetails:
+      enabled: true
+
+queue:
+  workers: 4
+  base-delay-ms: 200
+  max-delay-ms: 30000
