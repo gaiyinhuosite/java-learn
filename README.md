@@ -15,6 +15,7 @@ Categorized Java projects. Each one builds and tests on its own.
 | Spring Boot | [course-selection](spring-boot/course-selection/) | 选课接口：容量、学分、时间冲突 | H2、JPA、校验、行锁、并发占座 | `spring-boot/course-selection` |
 | 数据库/JDBC | [jdbc-ledger](database-jdbc/jdbc-ledger/) | 复式记账的转账，余额用分 | 单事务、按 id 加锁、幂等键、有界连接池 | `database-jdbc/jdbc-ledger` |
 | 网络 | [http11-server](network/http11-server/) | 基于 ServerSocket 的 HTTP/1.1 服务器 | 字节流切报文、有界线程池、keep-alive、停机 | `network/http11-server` |
+| 设计模式 | [order-state-pipeline](design-patterns/order-state-pipeline/) | 订单从下单到签收的状态、校验和计价 | 转移表、守卫、责任链、折扣策略、领域事件 | `design-patterns/order-state-pipeline` |
 
 ## 目录
 
@@ -41,6 +42,7 @@ cd algorithms/consistent-hashing && mvn test
 cd spring-boot/course-selection && mvn test
 cd database-jdbc/jdbc-ledger && mvn test
 cd network/http11-server && mvn test
+cd design-patterns/order-state-pipeline && mvn test
 ```
 
 GitHub Actions 会找出仓库里所有 `pom.xml`（跳过 `target/`），对每个目录执行 `mvn -B -ntp verify`。解析插件或依赖时如果中央仓库返回 429 这类暂时错误，会按退避多试几次；测试已经开始之后的失败不会重试。新项目只要自带 `pom.xml`，就会进 CI，不用改工作流。
