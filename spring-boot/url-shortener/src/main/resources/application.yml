@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: url-shortener
+  datasource:
+    url: jdbc:h2:mem:url_shortener;DB_CLOSE_DELAY=-1;LOCK_TIMEOUT=10000
+    username: sa
+    password: ""
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+  mvc:
+    problemdetails:
+      enabled: true
+
+shortener:
+  public-base-url: http://localhost:8080
+  ip-hash-salt: dev-salt-change-me
+  snowflake-worker-id: 1
+  top-referrers: 5
+  recent-clicks: 20
+  clock: system
+  rate-limit:
+    max-requests: 30
+    window: 60s
