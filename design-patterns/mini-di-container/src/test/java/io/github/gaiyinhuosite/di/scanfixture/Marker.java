@@ -1,0 +1,6 @@
+package io.github.gaiyinhuosite.di.scanfixture;
+
+public interface Marker {
+
+    String id();
+}
