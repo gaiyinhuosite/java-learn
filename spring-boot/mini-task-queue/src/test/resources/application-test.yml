@@ -1,0 +1,12 @@
+spring:
+  main:
+    banner-mode: off
+
+logging:
+  level:
+    root: warn
+
+queue:
+  workers: 4
+  base-delay-ms: 10
+  max-delay-ms: 40
