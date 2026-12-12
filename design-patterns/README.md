@@ -4,4 +4,4 @@
 
 Design patterns. One folder, one running example.
 
-当前项目：[order-state-pipeline](order-state-pipeline/)（订单履约的状态机、校验链和计价策略）。
+当前项目：[mini-di-container](mini-di-container/)（构造器注入和动态代理拦截的 IoC 容器）、[order-state-pipeline](order-state-pipeline/)（订单履约的状态机、校验链和计价策略）、[rule-engine-dsl](rule-engine-dsl/)（手写解析、可热更新的规则引擎）。
