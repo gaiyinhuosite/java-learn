@@ -4,4 +4,4 @@
 
 Concurrency. State the invariant, and include a multithreaded test.
 
-当前项目：[ttl-lru-cache](ttl-lru-cache/)（带 TTL 的 LRU 缓存）。
+当前项目：[mini-actor-system](mini-actor-system/)（邮箱串行处理的 Actor 运行时）、[rate-limiter-kit](rate-limiter-kit/)（令牌桶、漏桶和滑动窗口限流）、[ttl-lru-cache](ttl-lru-cache/)（带 TTL 的 LRU 缓存）、[work-stealing-scheduler](work-stealing-scheduler/)（工作窃取线程池和 DAG 调度）。

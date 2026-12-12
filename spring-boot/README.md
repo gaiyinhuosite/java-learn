@@ -4,4 +4,4 @@
 
 Spring Boot apps. Document the port, the config, and how to run the tests.
 
-当前项目：[course-selection](course-selection/)（选课接口）。
+当前项目：[course-selection](course-selection/)（选课接口）、[mini-task-queue](mini-task-queue/)（带退避重试和死信的内存任务队列）、[url-shortener](url-shortener/)（短链、过期跳转和点击统计）。
