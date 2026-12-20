@@ -6,7 +6,7 @@ Categorized Java projects. Each one builds and tests on its own.
 
 ## 项目索引
 
-共 31 个：算法 5、数据结构 5、并发 4、Spring Boot 4、数据库/JDBC 4、设计模式 3、网络 3、命令行 3。
+共 34 个：算法 5、数据结构 5、并发 4、Spring Boot 4、数据库/JDBC 4、设计模式 4、网络 4、命令行 4。
 
 | 类别 | 项目 | 说明 | 技术点 | 代码 |
 | --- | --- | --- | --- | --- | --- |
@@ -35,12 +35,15 @@ Categorized Java projects. Each one builds and tests on its own.
 | 设计模式 | [mini-di-container](design-patterns/mini-di-container/) | 构造器注入和动态代理拦截的 IoC 容器 | 构造器注入、限定符、循环依赖、JDK 动态代理 | `design-patterns/mini-di-container` |
 | 设计模式 | [order-state-pipeline](design-patterns/order-state-pipeline/) | 订单从下单到签收的状态、校验和计价 | 转移表、守卫、责任链、折扣策略、领域事件 | `design-patterns/order-state-pipeline` |
 | 设计模式 | [rule-engine-dsl](design-patterns/rule-engine-dsl/) | 手写解析、可热更新的规则引擎 | 递归下降、短路求值、优先级、热更新 | `design-patterns/rule-engine-dsl` |
+| 设计模式 | [expression-interpreter](design-patterns/expression-interpreter/) | 算术和布尔表达式的解释器 | 解释器、组合、递归下降、规范形式、错误位置 | `design-patterns/expression-interpreter` |
 | 网络 | [http11-server](network/http11-server/) | 基于 ServerSocket 的 HTTP/1.1 服务器 | 字节流切报文、有界线程池、keep-alive、停机 | `network/http11-server` |
 | 网络 | [mini-http-server](network/mini-http-server/) | 基于 NIO 的 HTTP/1.1 服务器 | Selector、请求流水线、中间件、静态文件 | `network/mini-http-server` |
 | 网络 | [mini-redis-resp](network/mini-redis-resp/) | RESP2 协议的内存 Redis | 单线程 NIO、字符串列表哈希、过期淘汰、AOF | `network/mini-redis-resp` |
+| 网络 | [dns-resolver](network/dns-resolver/) | 最小 DNS 客户端，按 RFC 1035 编解码 | 名字压缩、UDP 截断改 TCP、跟随 CNAME、本机假服务器 | `network/dns-resolver` |
 | 命令行 | [json-query-cli](tools-cli/json-query-cli/) | JSON 解析和 JSONPath 查询 | RFC 8259、路径查询、过滤谓词、标准输入 | `tools-cli/json-query-cli` |
 | 命令行 | [log-analyzer-cli](tools-cli/log-analyzer-cli/) | 流式分析 JSONL 和 HTTP 访问日志 | 逐行读取、gzip、分位直方图、Top-K | `tools-cli/log-analyzer-cli` |
 | 命令行 | [mini-cron-scheduler](tools-cli/mini-cron-scheduler/) | Cron 解析和进程内定时调度 | 五字段与六字段、英文别名、下次触发、中文说明 | `tools-cli/mini-cron-scheduler` |
+| 命令行 | [csv-toolkit](tools-cli/csv-toolkit/) | RFC 4180 的 CSV 选列、过滤、排序和聚合 | 引号字段、where、group by、对齐表格 | `tools-cli/csv-toolkit` |
 
 ## 目录
 
@@ -85,12 +88,15 @@ cd database-jdbc/schema-migrator && mvn test
 cd design-patterns/mini-di-container && mvn test
 cd design-patterns/order-state-pipeline && mvn test
 cd design-patterns/rule-engine-dsl && mvn test
+cd design-patterns/expression-interpreter && mvn test
 cd network/http11-server && mvn test
 cd network/mini-http-server && mvn test
 cd network/mini-redis-resp && mvn test
+cd network/dns-resolver && mvn test
 cd tools-cli/json-query-cli && mvn test
 cd tools-cli/log-analyzer-cli && mvn test
 cd tools-cli/mini-cron-scheduler && mvn test
+cd tools-cli/csv-toolkit && mvn test
 ```
 
 GitHub Actions 会找出仓库里所有 `pom.xml`（跳过 `target/`），对每个目录执行 `mvn -B -ntp verify`。解析插件或依赖时如果中央仓库返回 429 这类暂时错误，会按退避多试几次；测试已经开始之后的失败不会重试。新项目只要自带 `pom.xml`，就会进 CI，不用改工作流。
